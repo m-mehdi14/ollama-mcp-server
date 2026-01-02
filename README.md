@@ -1,10 +1,15 @@
 # Ollama MCP Server
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/your-repo/ollama-mcp-server)
+> **🌐 Compatible with ANY IDE or application that supports the Model Context Protocol (MCP)**  
+> Works seamlessly with Cursor IDE, Claude Desktop, Cline, and all MCP-compatible clients.
+
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/m-mehdi14/ollama-mcp-server)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
+[![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-brightgreen.svg)](https://modelcontextprotocol.io)
+[![Cross-Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)]()
 
-A production-ready Model Context Protocol (MCP) server for interacting with local Ollama instances. This server provides a standardized interface to list models, chat with models, generate text, and manage Ollama models through the MCP protocol, enabling seamless integration with MCP-compatible clients like Cursor IDE and Claude Desktop.
+**Universal MCP Server for Ollama** - A production-ready Model Context Protocol (MCP) server that works with **any IDE or application supporting MCP**. This server provides a standardized interface to interact with local Ollama instances, enabling seamless integration across all MCP-compatible clients. Whether you use Cursor IDE, Claude Desktop, Cline, or any other MCP-compatible tool, this server works out of the box.
 
 ## Table of Contents
 
@@ -37,6 +42,7 @@ A production-ready Model Context Protocol (MCP) server for interacting with loca
 - ✅ **Cross-Platform**: Works on Windows, macOS, and Linux
 - ✅ **TypeScript**: Fully typed with TypeScript for better developer experience
 - ✅ **MCP Protocol**: Compliant with Model Context Protocol standards
+- ✅ **Universal Compatibility**: Works with **ANY IDE or application that supports MCP** - not limited to specific editors
 
 ## Prerequisites
 
@@ -89,11 +95,13 @@ ollama list
 
 ### Option 1: Install from npm (Recommended)
 
-The easiest way to install `ollama-mcp-server` is via npm:
+The easiest way to install `@muhammadmehdi/ollama-mcp-server` is via npm:
 
 ```bash
-npm install -g ollama-mcp-server
+npm install -g @muhammadmehdi/ollama-mcp-server
 ```
+
+> **💡 Universal Compatibility**: This package works with **any MCP-compatible IDE or application**, not just specific editors. If your tool supports MCP, this server will work!
 
 This will install the package globally and make the `ollama-mcp-server` command available system-wide.
 
@@ -105,7 +113,7 @@ This will install the package globally and make the `ollama-mcp-server` command 
   "mcpServers": {
     "ollama": {
       "command": "node",
-      "args": ["C:/Users/<YourUsername>/AppData/Roaming/npm/node_modules/ollama-mcp-server/dist/index.js"],
+      "args": ["C:/Users/<YourUsername>/AppData/Roaming/npm/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
       "env": {
         "OLLAMA_BASE_URL": "http://localhost:11434"
       }
@@ -120,7 +128,7 @@ This will install the package globally and make the `ollama-mcp-server` command 
   "mcpServers": {
     "ollama": {
       "command": "node",
-      "args": ["/usr/local/lib/node_modules/ollama-mcp-server/dist/index.js"],
+      "args": ["/usr/local/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
       "env": {
         "OLLAMA_BASE_URL": "http://localhost:11434"
       }
@@ -132,7 +140,7 @@ This will install the package globally and make the `ollama-mcp-server` command 
 Or use `npx` to find the global installation:
 ```bash
 # Find the global path
-npm list -g --depth=0 ollama-mcp-server
+npm list -g --depth=0 @muhammadmehdi/ollama-mcp-server
 ```
 
 ### Option 2: Install Locally
@@ -140,10 +148,12 @@ npm list -g --depth=0 ollama-mcp-server
 For local installation in your project:
 
 ```bash
-npm install ollama-mcp-server
+npm install @muhammadmehdi/ollama-mcp-server
 ```
 
 Then reference it in your MCP configuration using the local `node_modules` path.
+
+> **💡 Works Everywhere**: This server uses the standard MCP protocol, so it works with **any MCP-compatible IDE or application** you configure it with.
 
 ### Option 3: Install from Source
 
@@ -301,7 +311,9 @@ npm start
 
 ## Quick Start Guide (After npm Installation)
 
-This section explains how to use `ollama-mcp-server` after installing it from npm. Follow these steps to get started quickly.
+This section explains how to use `@muhammadmehdi/ollama-mcp-server` after installing it from npm. Follow these steps to get started quickly.
+
+> **🌐 Universal MCP Compatibility**: This server works with **any IDE or application that supports the Model Context Protocol (MCP)**. Whether you use Cursor IDE, Claude Desktop, Cline, or any other MCP-compatible tool, the setup process is the same.
 
 ### Step 1: Install the Package
 
@@ -309,13 +321,15 @@ Choose one of these installation methods:
 
 **Global Installation (Recommended for most users):**
 ```bash
-npm install -g ollama-mcp-server
+npm install -g @muhammadmehdi/ollama-mcp-server
 ```
 
 **Local Installation (For project-specific use):**
 ```bash
-npm install ollama-mcp-server
+npm install @muhammadmehdi/ollama-mcp-server
 ```
+
+**Note**: Scoped packages install in a folder structure like `node_modules/@muhammadmehdi/ollama-mcp-server/`
 
 ### Step 2: Find the Installation Path
 
@@ -329,10 +343,10 @@ After installation, you need to find where the package was installed to configur
 npm root -g
 # Output example: C:\Users\YourUsername\AppData\Roaming\npm\node_modules
 
-# Method 2: Get exact package path
-npm list -g --depth=0 ollama-mcp-server
-# Or use:
-npm root -g | ForEach-Object { Join-Path $_ "ollama-mcp-server\dist\index.js" }
+   # Method 2: Get exact package path
+   npm list -g --depth=0 @muhammadmehdi/ollama-mcp-server
+   # Or use:
+   npm root -g | ForEach-Object { Join-Path $_ "@muhammadmehdi\ollama-mcp-server\dist\index.js" }
 ```
 
 **macOS/Linux:**
@@ -341,10 +355,10 @@ npm root -g | ForEach-Object { Join-Path $_ "ollama-mcp-server\dist\index.js" }
 npm root -g
 # Output example: /usr/local/lib/node_modules
 
-# Method 2: Get exact package path
-npm list -g --depth=0 ollama-mcp-server
-# Or construct the path:
-echo "$(npm root -g)/ollama-mcp-server/dist/index.js"
+   # Method 2: Get exact package path
+   npm list -g --depth=0 @muhammadmehdi/ollama-mcp-server
+   # Or construct the path:
+   echo "$(npm root -g)/@muhammadmehdi/ollama-mcp-server/dist/index.js"
 ```
 
 #### For Local Installation:
@@ -352,11 +366,11 @@ echo "$(npm root -g)/ollama-mcp-server/dist/index.js"
 **All Platforms:**
 ```bash
 # Get the local installation path
-npm list --depth=0 ollama-mcp-server
+npm list --depth=0 @muhammadmehdi/ollama-mcp-server
 
 # Or construct the path manually:
-# Windows: .\node_modules\ollama-mcp-server\dist\index.js
-# macOS/Linux: ./node_modules/ollama-mcp-server/dist/index.js
+# Windows: .\node_modules\@muhammadmehdi\ollama-mcp-server\dist\index.js
+# macOS/Linux: ./node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js
 ```
 
 **Quick Path Finder Script:**
@@ -365,14 +379,14 @@ npm list --depth=0 ollama-mcp-server
 ```powershell
 # Save this as find-ollama-mcp.ps1
 $globalPath = npm root -g
-$packagePath = Join-Path $globalPath "ollama-mcp-server\dist\index.js"
+$packagePath = Join-Path $globalPath "@muhammadmehdi\ollama-mcp-server\dist\index.js"
 if (Test-Path $packagePath) {
     Write-Host "Global installation found at:"
     Write-Host $packagePath
 } else {
     Write-Host "Package not found in global installation"
     Write-Host "Try local installation path:"
-    Write-Host ".\node_modules\ollama-mcp-server\dist\index.js"
+    Write-Host ".\node_modules\@muhammadmehdi\ollama-mcp-server\dist\index.js"
 }
 ```
 
@@ -381,14 +395,14 @@ if (Test-Path $packagePath) {
 # Save this as find-ollama-mcp.sh
 #!/bin/bash
 GLOBAL_PATH=$(npm root -g)
-PACKAGE_PATH="$GLOBAL_PATH/ollama-mcp-server/dist/index.js"
+PACKAGE_PATH="$GLOBAL_PATH/@muhammadmehdi/ollama-mcp-server/dist/index.js"
 if [ -f "$PACKAGE_PATH" ]; then
     echo "Global installation found at:"
     echo "$PACKAGE_PATH"
 else
     echo "Package not found in global installation"
     echo "Try local installation path:"
-    echo "./node_modules/ollama-mcp-server/dist/index.js"
+    echo "./node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"
 fi
 ```
 
@@ -424,20 +438,20 @@ After configuration:
 Here are typical installation paths you might encounter:
 
 **Windows Global:**
-- `C:\Users\<YourUsername>\AppData\Roaming\npm\node_modules\ollama-mcp-server\dist\index.js`
-- `C:\Program Files\nodejs\node_modules\ollama-mcp-server\dist\index.js` (if installed with admin)
+- `C:\Users\<YourUsername>\AppData\Roaming\npm\node_modules\@muhammadmehdi\ollama-mcp-server\dist\index.js`
+- `C:\Program Files\nodejs\node_modules\@muhammadmehdi\ollama-mcp-server\dist\index.js` (if installed with admin)
 
 **macOS Global:**
-- `/usr/local/lib/node_modules/ollama-mcp-server/dist/index.js`
-- `/opt/homebrew/lib/node_modules/ollama-mcp-server/dist/index.js` (Homebrew on Apple Silicon)
+- `/usr/local/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js`
+- `/opt/homebrew/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js` (Homebrew on Apple Silicon)
 
 **Linux Global:**
-- `/usr/lib/node_modules/ollama-mcp-server/dist/index.js`
-- `~/.npm-global/lib/node_modules/ollama-mcp-server/dist/index.js` (custom npm prefix)
+- `/usr/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js`
+- `~/.npm-global/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js` (custom npm prefix)
 
 **Local Installation (All Platforms):**
-- `./node_modules/ollama-mcp-server/dist/index.js` (relative to your project)
-- Or use absolute path: `C:\YourProject\node_modules\ollama-mcp-server\dist\index.js`
+- `./node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js` (relative to your project)
+- Or use absolute path: `C:\YourProject\node_modules\@muhammadmehdi\ollama-mcp-server\dist\index.js`
 
 ## MCP Client Configuration
 
@@ -547,7 +561,7 @@ Here are typical installation paths you might encounter:
      "mcpServers": {
        "ollama": {
          "command": "node",
-         "args": ["C:/Users/YourUsername/AppData/Roaming/npm/node_modules/ollama-mcp-server/dist/index.js"],
+         "args": ["C:/Users/YourUsername/AppData/Roaming/npm/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
          "env": {
            "OLLAMA_BASE_URL": "http://localhost:11434"
          }
@@ -562,7 +576,7 @@ Here are typical installation paths you might encounter:
      "mcpServers": {
        "ollama": {
          "command": "node",
-         "args": ["/opt/homebrew/lib/node_modules/ollama-mcp-server/dist/index.js"],
+         "args": ["/opt/homebrew/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
          "env": {
            "OLLAMA_BASE_URL": "http://localhost:11434"
          }
@@ -577,7 +591,7 @@ Here are typical installation paths you might encounter:
      "mcpServers": {
        "ollama": {
          "command": "node",
-         "args": ["/usr/lib/node_modules/ollama-mcp-server/dist/index.js"],
+         "args": ["/usr/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
          "env": {
            "OLLAMA_BASE_URL": "http://localhost:11434"
          }
@@ -592,7 +606,7 @@ Here are typical installation paths you might encounter:
      "mcpServers": {
        "ollama": {
          "command": "node",
-         "args": ["/absolute/path/to/your/project/node_modules/ollama-mcp-server/dist/index.js"],
+         "args": ["/absolute/path/to/your/project/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
          "env": {
            "OLLAMA_BASE_URL": "http://localhost:11434"
          }
@@ -600,6 +614,8 @@ Here are typical installation paths you might encounter:
      }
    }
    ```
+
+   > **🌐 Universal Compatibility**: This configuration works with **any MCP-compatible IDE or application**. The same setup applies whether you use Cursor IDE, Claude Desktop, Cline, or any other MCP client.
 
 7. **Using Full Node.js Path** (if Node.js is not in PATH):
 
@@ -680,7 +696,7 @@ Here are typical installation paths you might encounter:
      "mcpServers": {
        "ollama": {
          "command": "node",
-         "args": ["C:/Users/YourUsername/AppData/Roaming/npm/node_modules/ollama-mcp-server/dist/index.js"],
+         "args": ["C:/Users/YourUsername/AppData/Roaming/npm/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
          "env": {
            "OLLAMA_BASE_URL": "http://localhost:11434"
          }
@@ -695,7 +711,7 @@ Here are typical installation paths you might encounter:
      "mcpServers": {
        "ollama": {
          "command": "node",
-         "args": ["/opt/homebrew/lib/node_modules/ollama-mcp-server/dist/index.js"],
+         "args": ["/opt/homebrew/lib/node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js"],
          "env": {
            "OLLAMA_BASE_URL": "http://localhost:11434"
          }
@@ -725,6 +741,50 @@ For other MCP-compatible clients, follow the same pattern:
 ```
 
 Replace `/absolute/path/to/ollama-mcp-server/dist/index.js` with your actual path from Step 2 of the Quick Start Guide.
+
+## IDE Compatibility
+
+> **🌐 Universal MCP Compatibility Tagline**:  
+> **This server works with ANY IDE or application that supports the Model Context Protocol (MCP).**  
+> It's not limited to specific editors - if your tool supports MCP, this server will work!
+
+### ✅ Fully Compatible IDEs/Clients
+
+Your Ollama MCP server is **compatible with any IDE or application that supports the Model Context Protocol (MCP)**. The server uses the standard MCP stdio transport, making it universally compatible with MCP clients. This means you're not locked into a specific IDE - use it with whatever MCP-compatible tool you prefer!
+
+#### Confirmed Working:
+- ✅ **Cursor IDE** - Full support with native MCP integration
+- ✅ **Claude Desktop** - Full support with MCP configuration
+- ✅ **Cline** - MCP-compatible AI coding assistant
+
+#### Should Work With:
+- Any IDE/client that implements the MCP protocol
+- Any application that can spawn processes and communicate via stdio
+- Any MCP-compatible tool or framework
+
+### How to Check if Your IDE Supports MCP
+
+1. **Look for MCP settings**: Check if your IDE has MCP configuration options
+2. **Check documentation**: Look for "Model Context Protocol" or "MCP" in your IDE's docs
+3. **Configuration file**: MCP clients typically use a JSON configuration file
+4. **Community support**: Check if others have successfully integrated MCP servers
+
+### Adding Support to Your IDE
+
+If your IDE doesn't have built-in MCP support, you can:
+
+1. **Request the feature**: Ask your IDE developers to add MCP support
+2. **Use a bridge**: Some tools can bridge MCP servers to other protocols
+3. **Use compatible tools**: Use Cursor or Claude Desktop alongside your IDE
+
+### Protocol Details
+
+- **Transport**: stdio (standard input/output)
+- **Protocol**: Model Context Protocol (MCP) v1.0+
+- **SDK**: Uses official `@modelcontextprotocol/sdk`
+- **Compatibility**: Any MCP-compatible client
+
+The server follows the MCP specification, ensuring maximum compatibility across different platforms and IDEs.
 
 ## Using the Server After Installation
 

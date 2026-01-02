@@ -1,11 +1,11 @@
 {
-  "name": "ollama-mcp-server",
-  "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server for interacting with local Ollama instances. Provides tools to list models, chat, generate text, and manage Ollama models through MCP protocol.",
+  "name": "@muhammadmehdi/ollama-mcp-server",
+  "version": "1.0.1",
+  "description": "Universal MCP server for Ollama - Works with ANY IDE or application that supports Model Context Protocol (MCP). Compatible with Cursor IDE, Claude Desktop, Cline, and all MCP-compatible clients. Provides tools to list models, chat, generate text, and manage Ollama models.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "ollama-mcp-server": "./dist/index.js"
+    "ollama-mcp-server": "dist/index.js"
   },
   "files": [
     "dist",
@@ -35,7 +35,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/m-mehdi14/ollama-mcp-server.git"
+    "url": "git+https://github.com/m-mehdi14/ollama-mcp-server.git"
   },
   "homepage": "https://github.com/m-mehdi14/ollama-mcp-server#readme",
   "bugs": {
@@ -54,4 +54,3 @@
     "typescript": "^5.3.3"
   }
 }
-
