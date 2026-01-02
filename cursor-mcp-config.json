@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ollama": {
+      "command": "node",
+      "args": ["C:/StartUp/ollama-mcp-server/dist/index.js"],
+      "env": {
+        "OLLAMA_BASE_URL": "http://localhost:11434"
+      }
+    }
+  }
+}
+

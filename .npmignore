@@ -1,0 +1,73 @@
+# Source files (not needed in published package)
+src/
+*.ts
+!*.d.ts
+
+# Development files
+tsconfig.json
+tsconfig.*.json
+*.tsbuildinfo
+
+# Development scripts and configs
+get-path.ps1
+cursor-mcp-config.json
+example-config.json
+CURSOR_SETUP.md
+
+# Build artifacts (only dist/ should be published)
+*.map
+!dist/**/*.map
+
+# Development dependencies
+node_modules/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Test files (if any)
+test/
+tests/
+__tests__/
+*.test.ts
+*.spec.ts
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+.circleci/
+
+# Documentation (keep README.md and LICENSE, exclude others)
+*.md
+!README.md
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+

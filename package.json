@@ -1,0 +1,57 @@
+{
+  "name": "ollama-mcp-server",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for interacting with local Ollama instances. Provides tools to list models, chat, generate text, and manage Ollama models through MCP protocol.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ollama-mcp-server": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "watch": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "ollama",
+    "llm",
+    "model-context-protocol",
+    "ai",
+    "local-llm",
+    "cursor",
+    "claude",
+    "mcp-server",
+    "ollama-client"
+  ],
+  "author": "Muhammad Mehdi <daggershah@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/m-mehdi14/ollama-mcp-server.git"
+  },
+  "homepage": "https://github.com/m-mehdi14/ollama-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/m-mehdi14/ollama-mcp-server/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "ollama": "^0.5.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}
+
