@@ -16,6 +16,7 @@
 - [Features](#features)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
+- [Next Steps After Installation](#next-steps-after-installation) ⭐ **Start Here After Installing**
 - [Quick Start Guide (After npm Installation)](#quick-start-guide-after-npm-installation)
 - [Configuration](#configuration)
 - [Usage](#usage)
@@ -155,6 +156,131 @@ Then reference it in your MCP configuration using the local `node_modules` path.
 
 > **💡 Works Everywhere**: This server uses the standard MCP protocol, so it works with **any MCP-compatible IDE or application** you configure it with.
 
+## Next Steps After Installation
+
+> **⚡ Important**: The MCP server **runs automatically** when your IDE/client starts it. You don't need to manually run any server commands! Just configure it once, and your IDE will handle starting/stopping it automatically.
+
+After installing the package via npm, follow these steps to get it working with your IDE:
+
+### Step 1: Find the Installation Path
+
+You need to locate where the package was installed to configure your MCP client.
+
+**For Global Installation:**
+```bash
+# Windows PowerShell
+npm root -g | ForEach-Object { Join-Path $_ "@muhammadmehdi\ollama-mcp-server\dist\index.js" }
+
+# macOS/Linux
+echo "$(npm root -g)/@muhammadmehdi/ollama-mcp-server/dist/index.js"
+```
+
+**For Local Installation:**
+```bash
+# The path will be in your project's node_modules
+# Windows: .\node_modules\@muhammadmehdi\ollama-mcp-server\dist\index.js
+# macOS/Linux: ./node_modules/@muhammadmehdi/ollama-mcp-server/dist/index.js
+```
+
+### Step 2: Verify Ollama is Running
+
+Before configuring, make sure Ollama is running:
+
+```bash
+# Check if Ollama is accessible
+curl http://localhost:11434/api/tags
+
+# Or on Windows PowerShell:
+Invoke-WebRequest -Uri http://localhost:11434/api/tags
+
+# Check installed models
+ollama list
+```
+
+If Ollama isn't running, start it:
+```bash
+ollama serve
+```
+
+### Step 3: Configure Your MCP Client
+
+Now you need to add the server to your MCP client configuration. The exact steps depend on your IDE:
+
+#### For Cursor IDE:
+1. Open Cursor Settings → Tools & Integrations → MCP Tools
+2. Add the server with the path from Step 1
+3. See [Cursor IDE Configuration](#cursor-ide-configuration) for detailed steps
+
+#### For Claude Desktop:
+1. Edit the configuration file at:
+   - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+   - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+   - **Linux**: `~/.config/Claude/claude_desktop_config.json`
+2. Add the server configuration (see [Claude Desktop Configuration](#claude-desktop-configuration))
+
+#### For Other MCP Clients:
+Add this configuration (replace the path with your actual path from Step 1):
+
+```json
+{
+  "mcpServers": {
+    "ollama": {
+      "command": "node",
+      "args": ["<YOUR_PATH_FROM_STEP_1>"],
+      "env": {
+        "OLLAMA_BASE_URL": "http://localhost:11434"
+      }
+    }
+  }
+}
+```
+
+### Step 4: Restart Your IDE/Client
+
+**Important**: Completely close and restart your IDE or MCP client for the changes to take effect.
+
+### Step 5: Test the Setup
+
+1. Open your IDE's AI chat panel
+2. Try asking: **"What Ollama models do I have installed?"**
+3. The AI should use the `list_models` tool to show your models
+
+**How the Server Runs:**
+- ✅ **Automatic**: Your MCP client (Cursor IDE, Claude Desktop, etc.) automatically starts the server when needed
+- ✅ **No Manual Commands**: You don't need to run `npm start` or any server commands
+- ✅ **Background Process**: The server runs in the background, managed by your IDE
+- ✅ **Auto-Restart**: If the server stops, your IDE will restart it automatically
+
+If it works, you're all set! If not, check the [Troubleshooting](#troubleshooting) section.
+
+### Quick Reference
+
+- **Installation**: `npm install -g @muhammadmehdi/ollama-mcp-server`
+- **Find Path**: Use the commands in Step 1 above
+- **Configure**: Add to your MCP client's configuration file
+- **Restart**: Close and reopen your IDE/client
+- **Test**: Ask "What Ollama models do I have?"
+- **Server Runs**: Automatically by your IDE - no manual commands needed! ✅
+
+> **💡 Need More Help?** See the detailed [Quick Start Guide](#quick-start-guide-after-npm-installation) or [Troubleshooting](#troubleshooting) section.
+
+### Common Questions About Running the Server
+
+**Q: Do I need to run the server manually?**  
+A: **No!** Your IDE/client automatically starts and manages the server. Just configure it once, and your IDE handles everything.
+
+**Q: How do I start the server?**  
+A: You don't need to. After configuration, your IDE starts it automatically when you use AI features. No `npm start` or terminal commands needed.
+
+**Q: Will the server keep running?**  
+A: Yes, your IDE manages it. It runs in the background and restarts automatically if needed. You don't need to keep any terminals open.
+
+**Q: Can I run it manually for testing?**  
+A: Yes, you can use `npm start` for debugging, but it's **not needed for normal usage**. Your IDE handles it automatically.
+
+**Q: What if the server stops?**  
+A: Your IDE will automatically restart it. You don't need to do anything - it's all managed automatically.
+
 ### Option 3: Install from Source
 
 If you want to install from the source repository:
@@ -269,45 +395,64 @@ Environment variables can also be set directly in MCP client configuration files
 
 ## Usage
 
-### Running the Server
+### How the Server Runs
 
-The server communicates via stdio (standard input/output) as per MCP protocol. It's designed to be run by MCP clients, not directly by users.
+> **🎯 Key Point**: After installing via npm and configuring your MCP client, **you don't need to manually run the server**. Your IDE/client (Cursor IDE, Claude Desktop, etc.) will automatically start and manage the server for you.
 
-#### Production Mode
+**The server runs automatically when:**
+- ✅ Your MCP client (IDE) starts up
+- ✅ You use AI features that require the Ollama MCP server
+- ✅ The server is configured in your MCP client settings
+
+**You don't need to:**
+- ❌ Run `npm start` manually
+- ❌ Keep a terminal open
+- ❌ Start any server processes
+- ❌ Manage server lifecycle
+
+The MCP client handles everything automatically!
+
+### Manual Server Commands (For Development/Testing Only)
+
+These commands are **only for development or debugging**. Regular users don't need these:
+
+#### Production Mode (Development Only)
 
 ```bash
 npm start
 ```
 
-Runs the compiled JavaScript from `dist/index.js`.
+Runs the compiled JavaScript from `dist/index.js`. **Note**: This is only for testing. In normal use, your IDE starts the server automatically.
 
-#### Development Mode
+#### Development Mode (Development Only)
 
 ```bash
 npm run dev
 ```
 
-Runs the TypeScript source directly using `tsx` for faster iteration.
+Runs the TypeScript source directly using `tsx` for faster iteration during development.
 
-#### Watch Mode
+#### Watch Mode (Development Only)
 
 ```bash
 npm run watch
 ```
 
-Watches for file changes and automatically rebuilds the project.
+Watches for file changes and automatically rebuilds the project during development.
 
-### Testing the Server
+### Testing the Server (For Debugging)
 
-To manually test the server (for debugging):
+If you need to manually test the server (for troubleshooting):
 
 ```bash
-# Start the server
+# Start the server manually (for testing only)
 npm start
 
-# In another terminal, you can test with MCP client tools
-# Or use the MCP protocol directly
+# The server will wait for MCP protocol messages on stdio
+# Press Ctrl+C to stop it
 ```
+
+**Remember**: In normal usage, your MCP client handles starting the server automatically. You only need these commands for development or troubleshooting.
 
 ## Quick Start Guide (After npm Installation)
 
