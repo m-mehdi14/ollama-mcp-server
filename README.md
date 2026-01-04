@@ -104,6 +104,8 @@ npm install -g @muhammadmehdi/ollama-mcp-server
 
 > **💡 Universal Compatibility**: This package works with **any MCP-compatible IDE or application**, not just specific editors. If your tool supports MCP, this server will work!
 
+> **📖 Complete npm Package Guide**: For a detailed step-by-step guide specifically for npm package users, see [NPM_PACKAGE_GUIDE.md](NPM_PACKAGE_GUIDE.md). This guide covers everything from installation to troubleshooting, perfect for users who want to use the package without dealing with source code.
+
 This will install the package globally and make the `ollama-mcp-server` command available system-wide.
 
 **Note**: After global installation, you can use the server directly in your MCP client configuration by pointing to the global installation path:
