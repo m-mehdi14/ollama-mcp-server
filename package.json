@@ -1,6 +1,6 @@
 {
   "name": "@muhammadmehdi/ollama-mcp-server",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "Universal MCP server for Ollama - Works with ANY IDE or application that supports Model Context Protocol (MCP). Compatible with Cursor IDE, Claude Desktop, Cline, and all MCP-compatible clients. Provides tools to list models, chat, generate text, and manage Ollama models.",
   "type": "module",
   "main": "dist/index.js",
